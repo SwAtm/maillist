@@ -70,7 +70,11 @@ $mess="Donations are exempt from Income Tax u/s 80G(5)(vi) of the IT Act 1961, v
 
 
 	if ($det['section_code']=='80G'):
-		$mess="*Donations made through any Electronic Mode are exempt under Clause (ii) of 2nd proviso to Section 80G (5) of IT Act 1961, vide Approval Order No. AAAAR1077P25KL02 dated 05-02-2026 valid from 1-4-2026 to 31-3-2031. *Exemption Limit: 50% of the donation amount or 10% of the Annual Adjusted Gross Total Income of the donor, whichever is lower. *Our Income Tax PAN : AAAAR1077P *Under Schedule 1, article 53, Exemption (B) of the Indian Stamp Act, Charitable Institutions are not required to issue stamped receipts for donations received by them.";
+		if (strtotime($det['date'])<strtotime('01-04-2026')):
+			$mess="Donations are exempt from Income Tax u/s 80G(5)(vi) of the IT Act 1961, vide Provisional Approval No. AAAAR1077PF20214, dated 28-05-2021. Our PAN: AAAAR1077P. Under Schedule I, Article 53, Exemption (b) of the Indian Stamp Act, Charitable Institutions are not required to issue any stamped receipt for amounts received by them.";
+		else:
+			$mess="*Donations made through any Electronic Mode are exempt under Clause (ii) of 2nd proviso to Section 80G (5) of IT Act 1961, vide Approval Order No. AAAAR1077P25KL02 dated 05-02-2026 valid from 1-4-2026 to 31-3-2031. *Exemption Limit: 50% of the donation amount or 10% of the Annual Adjusted Gross Total Income of the donor, whichever is lower. *Our Income Tax PAN : AAAAR1077P *Under Schedule 1, article 53, Exemption (B) of the Indian Stamp Act, Charitable Institutions are not required to issue stamped receipts for donations received by them.";
+		endif;
 	else:
 		$mess="*Our Income Tax PAN : AAAAR1077P *Under Schedule 1, article 53, Exemption (B) of the Indian Stamp Act, Charitable Institutions are not required to issue stamped receipts for donations received by them.";
 	endif;
