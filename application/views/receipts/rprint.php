@@ -67,7 +67,7 @@ $mess="Donations are exempt from Income Tax u/s 80G(5)(vi) of the IT Act 1961, v
 else:
 $mess="Donations are exempt from Income Tax u/s 80G(5)(vi) of the IT Act 1961, vide Provisional Approval No. AAAAR1077PF20214, dated 28-05-2021. Our PAN: AAAAR1077P. Under Schedule I, Article 53, Exemption (b) of the Indian Stamp Act, Charitable Institutions are not required to issue any stamped receipt for amounts received by them.";
 */
-
+$pdf->SetFont('Arial','',10);
 
 	if ($det['section_code']=='80G'):
 		if (strtotime($det['date'])<strtotime('01-04-2026')):
