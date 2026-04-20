@@ -464,6 +464,27 @@ class Mlist extends CI_Controller{
 		$this->output->append_output("Labels printed at ".SAVEPATH."<a href=".site_url('login/home').">Go Home</a href>");	
 			
 		}	
+		
+		public function labels_bpp()
+		{
+		$data['addresses']=$this->mlist_model->get_bpp();
+		$data['place']='Bhava Prachar Parishad';
+		$this->load->view('mlist/lables',$data);
+		$this->load->view('templates/header');
+		$this->output->append_output("Labels printed at ".SAVEPATH."<a href=".site_url('login/home').">Go Home</a href>");	
+			
+		}	
+		
+		
+		public function labels_rkmk()
+		{
+		$data['addresses']=$this->mlist_model->get_rkmk();
+		$data['place']='RKM Karnataka Centers';
+		$this->load->view('mlist/lables',$data);
+		$this->load->view('templates/header');
+		$this->output->append_output("Labels printed at ".SAVEPATH."<a href=".site_url('login/home').">Go Home</a href>");	
+			
+		}	
 
 		public function mlistaddwopan() {
 		

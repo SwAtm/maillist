@@ -169,7 +169,37 @@ class Mlist_model extends CI_Model{
 		$sql=$this->db->get();
 		return $sql->result_array();
 	}
+	
+	
+		public function get_bpp()
+		//called by mlist/labels_bpp
+	{
+		$sql=$this->db->select ('id, hon , name, add1, add2, add3, add4, city, pin');
+		$sql=$this->db->from('mlist');
+		$sql=$this->db->where('country','INDIA');
+		$sql=$this->db->where('state','KARNATAKA');
+		$sql=$this->db->where('ref','BPP');
+		$sql=$this->db->where('deleted','N');
+		//$sql=$this->db->where('send','Y');
+		$sql=$this->db->order_by('pin','ASC');
+		$sql=$this->db->get();
+		return $sql->result_array();
+	}
 
+		public function get_rkmk()
+		//called by mlist/labels_rkmk
+	{
+		$sql=$this->db->select ('id, hon , name, add1, add2, add3, add4, city, pin');
+		$sql=$this->db->from('mlist');
+		$sql=$this->db->where('country','INDIA');
+		$sql=$this->db->where('state','KARNATAKA');
+		$sql=$this->db->where('ref','RKMK');
+		$sql=$this->db->where('deleted','N');
+		//$sql=$this->db->where('send','Y');
+		$sql=$this->db->order_by('pin','ASC');
+		$sql=$this->db->get();
+		return $sql->result_array();
+	}
 
 
 		public function used_or_not($city)
