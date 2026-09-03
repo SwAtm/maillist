@@ -102,7 +102,11 @@ class Mlist extends CI_Controller{
 	{
 	foreach ($post_array as $k=>$v):
 	$post_array[$k]=strtoupper($post_array[$k]);
-	$post_array[$k]=str_replace(",", '', $post_array[$k]);
+	$post_array[$k]=str_replace(',', '', $post_array[$k]);
+	$post_array[$k]=str_replace('#', 'No', $post_array[$k]);
+	$post_array[$k]=str_replace(':', '', $post_array[$k]);
+	$post_array[$k]=str_replace('\'', '', $post_array[$k]);
+	$post_array[$k]=str_replace('"', '', $post_array[$k]);
 	endforeach;
 	$post_array['id_code']=$this->id_type_model->get_code_from_name($post_array['id_name']);
 	$post_array['id_no']=str_replace(' ','',$post_array['id_no']);

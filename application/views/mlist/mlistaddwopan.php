@@ -60,7 +60,7 @@ echo validation_errors();?>
 </tr>
 <tr>
 <td><label for "phone2">Phone 2</label></td>
-<td><input type = "text" id = "phone2" name = "phone2" value = "<?php echo set_value('phone2')?>" size = "35" maxlength = "30"></td>
+<td><input type = "number" id = "phone2" name = "phone2" value = "<?php echo set_value('phone2')?>" size = "45" max = "9999999999" maxlength = "10"></td>
 <td width = "25px"><label for "email1">Email 1</label></td>
 <td><input type = "text" id = "email1" name = "email1" value = "<?php echo set_value('email1')?>" size = "45" maxlength = "50"></td>
 <td><label for "email2">Email 2</label></td>
