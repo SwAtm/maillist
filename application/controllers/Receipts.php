@@ -547,14 +547,19 @@ class Receipts extends CI_Controller{
 					$result = curl_exec($ch);
 					$json = json_decode($result, true);
 					$payload = $json['data'] ?? $json;
-					if (empty($payload['success']) || empty($payload['verified'])):
+					if (!is_array($payload)):
+					// Non-JSON response (such as a Cloudflare 502/503/504 HTML page)
+						$data['error'] = $httpCode >= 500
+						? "Provider gateway error (HTTP {$httpCode}). Please try again later."
+						: 'Unexpected non-JSON response from verification service.';
+						$data['name']='Error fetching name';
+					elseif (empty($payload['success']) || empty($payload['verified'])):
 						$data['error'] = $payload['note'] ?? $payload['error'] ?? 'Verification failed';
 						$data['name']='Error fetching name';
 					else:
 						$data['error'] = '';
 						$data['name']=$payload['name'];
-					endif;
-						//echo "<br>".$result;
+					endif;						//echo "<br>".$result;
 						$data['id_no']=$pan;
 						
 					
